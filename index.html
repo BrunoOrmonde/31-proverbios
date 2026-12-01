@@ -6,7 +6,13 @@
 <title>31 Dias | 31 Provérbios</title>
 <meta name="description" content="Um propósito diário de sabedoria, reflexão e crescimento espiritual.">
 <meta name="theme-color" content="#2b2118">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="31 Provérbios">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -101,6 +107,14 @@
   .banner{text-align:center;font-size:14px;line-height:1.55;color:#4a3d30}
   .banner strong{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--ink);margin-bottom:4px}
 
+  .install{display:flex;gap:14px;align-items:flex-start}
+  .install img{width:52px;height:52px;border-radius:12px;flex-shrink:0}
+  .install h3{font-size:15px;font-weight:600;margin-bottom:4px}
+  .install p{font-size:13px;color:#4a3d30;line-height:1.5}
+  .install ol{font-size:13px;color:#4a3d30;line-height:1.6;padding-left:18px;margin-top:6px}
+  .install .btn{margin-top:10px;padding:11px;font-size:14px}
+  .install .close{background:none;border:0;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;margin-left:auto}
+
   footer{text-align:center;font-size:12px;color:var(--muted);line-height:1.6;margin-top:8px}
 
   .fade{animation:fade .45s ease}
@@ -140,6 +154,34 @@
     </div>
 
     <div id="status-banner" class="card banner hidden"></div>
+
+    <div id="install-card" class="card install hidden">
+      <img src="icons/icon-192.png" alt="">
+      <div style="flex:1">
+        <h3>📲 Instale o app no celular</h3>
+        <div id="install-android">
+          <p>Tenha o propósito na tela inicial e abra com um toque, como um aplicativo.</p>
+          <button class="btn" id="install-btn">Instalar app</button>
+        </div>
+        <div id="install-ios" class="hidden">
+          <p>No iPhone, pelo Safari:</p>
+          <ol>
+            <li>Toque no botão <b>Compartilhar</b> (quadrado com seta ⬆️)</li>
+            <li>Escolha <b>Adicionar à Tela de Início</b></li>
+            <li>Toque em <b>Adicionar</b></li>
+          </ol>
+        </div>
+        <div id="install-manual" class="hidden">
+          <p>No Android, pelo Chrome:</p>
+          <ol>
+            <li>Toque no menu <b>⋮</b> no canto superior</li>
+            <li>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b></li>
+            <li>Confirme em <b>Instalar</b></li>
+          </ol>
+        </div>
+      </div>
+      <button class="close" id="install-close" aria-label="Fechar">×</button>
+    </div>
 
     <div class="card" id="verse-card">
       <div class="day-label" id="day-label">Dia 1 de 31</div>
@@ -352,8 +394,50 @@ $("pedido").addEventListener("input", e => {
   }, 500);
 });
 
+/* ===== Instalação (PWA) ===== */
+let deferredPrompt = null;
+const isStandalone = () =>
+  window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+function renderInstall(){
+  const card = $("install-card");
+  if (isStandalone() || store.get("pv31_install_fechado", false)){ card.classList.add("hidden"); return; }
+  card.classList.remove("hidden");
+  $("install-android").classList.toggle("hidden", !deferredPrompt);
+  $("install-ios").classList.toggle("hidden", !(isIOS && !deferredPrompt));
+  $("install-manual").classList.toggle("hidden", isIOS || !!deferredPrompt);
+}
+
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  renderInstall();
+});
+window.addEventListener("appinstalled", () => {
+  deferredPrompt = null;
+  $("install-card").classList.add("hidden");
+});
+$("install-btn").onclick = async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  renderInstall();
+};
+$("install-close").onclick = () => {
+  store.set("pv31_install_fechado", true);
+  $("install-card").classList.add("hidden");
+};
+
+if ("serviceWorker" in navigator){
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+
 /* ===== Início ===== */
 store.get(K.name, "") ? showMain() : showLogin();
+renderInstall();
 </script>
 </body>
 </html>
