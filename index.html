@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>31 Dias | 31 Provérbios</title>
+<meta name="description" content="Um propósito diário de sabedoria, reflexão e crescimento espiritual.">
+<meta name="theme-color" content="#2b2118">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6efe3; --paper:#fffaf1; --ink:#2b2118; --muted:#7a6a58;
+    --gold:#b8862f; --gold-soft:#e9d6ad; --line:#e6dac5; --ok:#5f7d4e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:Inter,system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(circle at 50% -10%,#fff7e6 0%,var(--bg) 55%,#efe3cf 100%);
+    min-height:100vh;display:flex;justify-content:center;
+    padding:24px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+  .wrap{width:100%;max-width:480px}
+  .serif{font-family:"Cormorant Garamond",Georgia,serif}
+  .hidden{display:none!important}
+
+  /* Cabeçalho */
+  .brand{text-align:center;margin-bottom:22px}
+  .brand .icon{font-size:30px}
+  .brand h1{font-family:"Cormorant Garamond",serif;font-size:30px;letter-spacing:.04em;font-weight:700}
+  .brand h1 span{color:var(--gold)}
+  .brand p{color:var(--muted);font-size:14px;margin-top:4px}
+
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:18px;
+    padding:22px;box-shadow:0 10px 30px -18px rgba(43,33,24,.35);margin-bottom:16px;
+  }
+
+  /* Tela de entrada */
+  .intro p{font-size:15px;line-height:1.6;color:#4a3d30;margin-bottom:12px}
+  .intro .verse{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;text-align:center;margin:18px 0 4px;line-height:1.35}
+  .intro .ref{text-align:center;color:var(--gold);font-size:13px;font-weight:600;margin-bottom:20px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  input[type=text],textarea{
+    width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;
+    border:1px solid var(--line);background:#fff;color:var(--ink);outline:none;
+  }
+  input[type=text]:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,134,47,.15)}
+  .btn{
+    width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;cursor:pointer;
+    background:var(--ink);color:#fff7e6;font:600 16px Inter,sans-serif;transition:transform .1s,opacity .2s;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.done{background:var(--ok)}
+
+  /* Tela principal */
+  .hello{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+  .hello h2{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600}
+  .link{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer}
+  .day-label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+  .chapter{font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:700;line-height:1.1}
+  .theme{color:var(--muted);font-size:14px;margin:2px 0 16px}
+  blockquote{
+    font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.35;font-style:italic;
+    border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin-bottom:8px;
+  }
+  .vref{color:var(--gold);font-weight:600;font-size:14px;padding-left:19px}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .actions .btn{margin-top:0;font-size:14px;padding:13px 10px;text-decoration:none;text-align:center;display:block}
+
+  .progress-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .progress-head h3{font-size:15px;font-weight:600}
+  .progress-head span{font-size:13px;color:var(--muted)}
+  .bar{height:12px;background:#efe5d4;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d9b46a,var(--gold));border-radius:99px;transition:width .6s ease}
+  .bar-legend{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:16px}
+  .cell{
+    aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:#fff;
+    font:600 13px Inter,sans-serif;color:var(--ink);cursor:pointer;position:relative;
+    display:flex;align-items:center;justify-content:center;transition:transform .1s;
+  }
+  .cell:active{transform:scale(.94)}
+  .cell.read{background:var(--gold-soft);border-color:#d8bd85}
+  .cell.read::after{content:"✓";position:absolute;top:1px;right:4px;font-size:9px;color:var(--gold)}
+  .cell.today{outline:2px solid var(--ink);outline-offset:1px}
+  .cell.selected{background:var(--ink);color:#fff7e6;border-color:var(--ink)}
+  .cell.future{opacity:.35;cursor:default}
+  .grid-hint{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+
+  .pedido p{font-size:14px;color:#4a3d30;line-height:1.55;margin-bottom:12px}
+  textarea{min-height:96px;resize:vertical;font-size:15px;line-height:1.5}
+  .saved{font-size:12px;color:var(--ok);height:16px;margin-top:6px}
+
+  .banner{text-align:center;font-size:14px;line-height:1.55;color:#4a3d30}
+  .banner strong{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--ink);margin-bottom:4px}
+
+  footer{text-align:center;font-size:12px;color:var(--muted);line-height:1.6;margin-top:8px}
+
+  .fade{animation:fade .45s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="brand">
+    <div class="icon">📖</div>
+    <h1>31 DIAS <span>|</span> 31 PROVÉRBIOS</h1>
+    <p>Um propósito diário de sabedoria, reflexão e crescimento espiritual.</p>
+  </header>
+
+  <!-- TELA 1: Entrada -->
+  <section id="screen-login" class="hidden fade">
+    <div class="card intro">
+      <p>Durante 31 dias vamos percorrer juntos o livro de Provérbios, lendo um capítulo por dia e buscando compreender os ensinamentos que Deus nos oferece por meio de Sua Palavra.</p>
+      <p>Cada participante apresenta individualmente a Deus um pedido especial: uma graça, um desejo, uma bênção ou uma conquista.</p>
+      <div class="verse">“O temor do Senhor é o princípio do conhecimento.”</div>
+      <div class="ref">📜 Provérbios 1:7</div>
+
+      <form id="login-form" autocomplete="on">
+        <label for="name">Como você se chama?</label>
+        <input id="name" name="name" type="text" placeholder="Seu nome" maxlength="40" required>
+        <button class="btn" type="submit" id="enter-btn" disabled>Entrar no propósito</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- TELA 2: Principal -->
+  <section id="screen-main" class="hidden fade">
+    <div class="hello">
+      <h2 id="greeting">Olá!</h2>
+      <button class="link" id="change-name">Trocar nome</button>
+    </div>
+
+    <div id="status-banner" class="card banner hidden"></div>
+
+    <div class="card" id="verse-card">
+      <div class="day-label" id="day-label">Dia 1 de 31</div>
+      <div class="chapter" id="chapter">Provérbios 1</div>
+      <div class="theme" id="theme"></div>
+      <blockquote id="verse-text"></blockquote>
+      <div class="vref" id="verse-ref"></div>
+      <div class="actions">
+        <a class="btn ghost" id="read-link" target="_blank" rel="noopener">Ler capítulo</a>
+        <button class="btn" id="mark-btn">Marcar como lido</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="progress-head">
+        <h3>Minha caminhada</h3>
+        <span id="progress-text">0 de 31 lidos</span>
+      </div>
+      <div class="bar"><i id="bar-fill"></i></div>
+      <div class="bar-legend"><span>01/12</span><span id="progress-pct">0%</span><span>31/12</span></div>
+      <div class="grid" id="grid"></div>
+      <div class="grid-hint">Toque em um dia para rever o provérbio.</div>
+    </div>
+
+    <div class="card pedido">
+      <div class="day-label">🙏 Meu pedido a Deus</div>
+      <p>Escreva aqui o seu pedido especial. Ele fica guardado só neste aparelho, entre você e Deus.</p>
+      <textarea id="pedido" placeholder="Senhor, eu te apresento..."></textarea>
+      <div class="saved" id="saved"></div>
+    </div>
+
+    <footer>
+      ✨ Que ao final desses 31 dias não tenhamos apenas lido 31 capítulos,<br>mas aprendido a viver com mais sabedoria.<br><br>
+      Versículos: tradução de João Ferreira de Almeida.
+    </footer>
+  </section>
+
+</div>
+
+<script>
+/* ===== Configuração do propósito ===== */
+const START = new Date(2026, 11, 1); // 01/12/2026 (mês 11 = dezembro)
+const TOTAL = 31;
+const BIBLE_URL = c => `https://www.bibliaonline.com.br/acf/pv/${c}`;
+
+/* Um versículo de destaque por capítulo */
+const PROVERBIOS = [
+  ["1:7","O temor do Senhor é o princípio do conhecimento; os loucos desprezam a sabedoria e a instrução.","O princípio da sabedoria"],
+  ["2:6","Porque o Senhor dá a sabedoria; da sua boca vem o conhecimento e o entendimento.","Buscar a sabedoria como tesouro"],
+  ["3:5-6","Confia no Senhor de todo o teu coração, e não te estribes no teu próprio entendimento. Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.","Confiar no Senhor"],
+  ["4:23","Sobre tudo o que se deve guardar, guarda o teu coração, porque dele procedem as saídas da vida.","Guardar o coração"],
+  ["5:21","Porque os caminhos do homem estão perante os olhos do Senhor, e ele pesa todas as suas veredas.","Fidelidade e integridade"],
+  ["6:6","Vai ter com a formiga, ó preguiçoso; olha para os seus caminhos, e sê sábio.","Diligência"],
+  ["7:2","Guarda os meus mandamentos, e vive; e a minha lei, como a menina dos teus olhos.","Guardar a Palavra"],
+  ["8:17","Eu amo os que me amam, e os que de madrugada me buscam me acharão.","A voz da sabedoria"],
+  ["9:10","O temor do Senhor é o princípio da sabedoria, e a ciência do Santo é o entendimento.","O convite da sabedoria"],
+  ["10:22","A bênção do Senhor é que enriquece, e ela não acrescenta dores.","A bênção do Senhor"],
+  ["11:25","A alma generosa prosperará, e o que regar também será regado.","Generosidade"],
+  ["12:25","A ansiedade no coração do homem o abate, mas a boa palavra o alegra.","O poder das palavras"],
+  ["13:20","O que anda com os sábios ficará sábio, mas o companheiro dos tolos será afligido.","Boas companhias"],
+  ["14:30","O coração com saúde é a vida da carne, mas a inveja é a podridão dos ossos.","Um coração em paz"],
+  ["15:1","A resposta branda desvia o furor, mas a palavra dura suscita a ira.","A resposta branda"],
+  ["16:3","Confia ao Senhor as tuas obras, e os teus pensamentos serão estabelecidos.","Entregar os planos a Deus"],
+  ["17:17","Em todo o tempo ama o amigo, e para a hora da angústia nasce o irmão.","Amizade verdadeira"],
+  ["18:10","Torre forte é o nome do Senhor; para ela correrá o justo, e estará em alto retiro.","Refúgio seguro"],
+  ["19:21","Muitos propósitos há no coração do homem, mas o conselho do Senhor permanecerá.","Os propósitos e o conselho de Deus"],
+  ["20:24","Os passos do homem são dirigidos pelo Senhor; como, pois, entenderá o homem o seu caminho?","Passos dirigidos"],
+  ["21:2","Todo caminho do homem é reto aos seus olhos, mas o Senhor sonda os corações.","Deus vê o coração"],
+  ["22:6","Instrui o menino no caminho em que deve andar, e até quando envelhecer não se desviará dele.","Ensinar o caminho"],
+  ["23:18","Porque deveras haverá um bom futuro, e não será frustrada a tua esperança.","Esperança"],
+  ["24:16","Porque sete vezes cairá o justo e se levantará.","Levantar-se de novo"],
+  ["25:11","Como maçãs de ouro em salvas de prata, assim é a palavra dita a seu tempo.","A palavra certa"],
+  ["26:20","Sem lenha, o fogo se apaga; e, não havendo murmurador, cessa a contenda.","Evitar contendas"],
+  ["27:17","Como o ferro com o ferro se aguça, assim o homem afia o rosto do seu amigo.","Crescer juntos"],
+  ["28:13","O que encobre as suas transgressões nunca prosperará, mas o que as confessa e deixa alcançará misericórdia.","Misericórdia"],
+  ["29:25","O temor do homem arma laços, mas o que confia no Senhor será posto em alto retiro.","Confiança sem medo"],
+  ["30:5","Toda palavra de Deus é pura; escudo é para os que confiam nele.","A Palavra pura"],
+  ["31:30","Enganosa é a graça, e vaidade a formosura, mas a mulher que teme ao Senhor, essa será louvada.","Um caráter que honra a Deus"]
+];
+
+/* ===== Armazenamento local (seguro) ===== */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const K = { name:"pv31_nome", read:"pv31_lidos", pedido:"pv31_pedido" };
+
+let readDays = store.get(K.read, []);
+let selected = null;
+
+/* ===== Datas ===== */
+function todayIndex(){
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((today - START) / 86400000) + 1; // 1..31 durante o propósito
+}
+function currentDay(){ return Math.min(Math.max(todayIndex(), 1), TOTAL); }
+function maxUnlocked(){ return Math.min(Math.max(todayIndex(), 1), TOTAL); }
+function dateOf(day){
+  const d = new Date(START); d.setDate(d.getDate() + day - 1);
+  return d.toLocaleDateString("pt-BR", { day:"2-digit", month:"2-digit" });
+}
+
+/* ===== Elementos ===== */
+const $ = id => document.getElementById(id);
+
+function showLogin(){
+  $("screen-main").classList.add("hidden");
+  $("screen-login").classList.remove("hidden");
+  $("name").value = store.get(K.name, "");
+  $("enter-btn").disabled = !$("name").value.trim();
+  setTimeout(() => $("name").focus(), 100);
+}
+
+function showMain(){
+  const name = store.get(K.name, "");
+  $("screen-login").classList.add("hidden");
+  $("screen-main").classList.remove("hidden");
+  $("greeting").textContent = `Olá, ${name.split(" ")[0]}!`;
+  $("pedido").value = store.get(K.pedido, "");
+  selected = currentDay();
+  renderBanner();
+  renderVerse();
+  renderProgress();
+}
+
+function renderBanner(){
+  const idx = todayIndex(), b = $("status-banner");
+  if (idx < 1){
+    b.innerHTML = `<strong>O propósito começa em 01/12</strong>Prepare seu coração. Enquanto isso, conheça o primeiro provérbio.`;
+    b.classList.remove("hidden");
+  } else if (idx > TOTAL){
+    const n = readDays.length;
+    b.innerHTML = `<strong>Propósito concluído 🙌</strong>Você leu ${n} de ${TOTAL} capítulos. Que a sabedoria aprendida continue guiando seus passos no novo ano.`;
+    b.classList.remove("hidden");
+  } else {
+    b.classList.add("hidden");
+  }
+}
+
+function renderVerse(){
+  const day = selected, [ref, text, theme] = PROVERBIOS[day - 1];
+  const isToday = day === todayIndex();
+  $("day-label").textContent = `${isToday ? "Provérbio de hoje · " : ""}Dia ${day} de ${TOTAL} · ${dateOf(day)}`;
+  $("chapter").textContent = `Provérbios ${day}`;
+  $("theme").textContent = theme;
+  $("verse-text").textContent = `“${text}”`;
+  $("verse-ref").textContent = `📜 Provérbios ${ref}`;
+  $("read-link").href = BIBLE_URL(day);
+
+  const done = readDays.includes(day);
+  const btn = $("mark-btn");
+  btn.textContent = done ? "✓ Lido" : "Marcar como lido";
+  btn.classList.toggle("done", done);
+  btn.disabled = day > maxUnlocked() || todayIndex() < 1;
+
+  const card = $("verse-card");
+  card.classList.remove("fade"); void card.offsetWidth; card.classList.add("fade");
+}
+
+function renderProgress(){
+  const n = readDays.length, pct = Math.round(n / TOTAL * 100);
+  $("progress-text").textContent = `${n} de ${TOTAL} lidos`;
+  $("progress-pct").textContent = `${pct}%`;
+  $("bar-fill").style.width = pct + "%";
+
+  const grid = $("grid"), today = todayIndex(), unlocked = maxUnlocked();
+  grid.innerHTML = "";
+  for (let d = 1; d <= TOTAL; d++){
+    const c = document.createElement("button");
+    c.className = "cell";
+    c.textContent = d;
+    c.setAttribute("aria-label", `Dia ${d}`);
+    if (readDays.includes(d)) c.classList.add("read");
+    if (d === today) c.classList.add("today");
+    if (d === selected) c.classList.add("selected");
+    if (d > unlocked){ c.classList.add("future"); c.disabled = true; }
+    c.onclick = () => { selected = d; renderVerse(); renderProgress(); };
+    grid.appendChild(c);
+  }
+}
+
+/* ===== Eventos ===== */
+$("name").addEventListener("input", e => { $("enter-btn").disabled = !e.target.value.trim(); });
+
+$("login-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("name").value.trim();
+  if (!name) return;
+  store.set(K.name, name);
+  showMain();
+});
+
+$("change-name").onclick = showLogin;
+
+$("mark-btn").onclick = () => {
+  const d = selected;
+  readDays = readDays.includes(d) ? readDays.filter(x => x !== d) : [...readDays, d];
+  store.set(K.read, readDays);
+  renderVerse(); renderProgress(); renderBanner();
+};
+
+let saveTimer;
+$("pedido").addEventListener("input", e => {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    store.set(K.pedido, e.target.value);
+    $("saved").textContent = "Pedido guardado 🙏";
+    setTimeout(() => $("saved").textContent = "", 1800);
+  }, 500);
+});
+
+/* ===== Início ===== */
+store.get(K.name, "") ? showMain() : showLogin();
+</script>
+</body>
+</html>
